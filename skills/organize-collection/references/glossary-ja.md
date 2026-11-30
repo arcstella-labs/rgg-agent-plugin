@@ -12,14 +12,15 @@ Users talk in the app's Japanese labels or in collector slang. Map their words t
 | 版 / バージョン違い / 通常版                         | Editions of a game (廉価版, 限定版, "the Best" etc.). 通常版 is the base game | editions field of game data; editionRef on physical copies                 |
 | プレイ記録                                           | Play status of an owned game                                                  | getPlayRecords, addPlayRecord, updatePlayRecord                            |
 | プレイログ                                           | One play session                                                              | getPlayLogs, addPlayLog                                                    |
-| クリアログ                                           | Clear entry: a play log plus status COMPLETED and a rating                    | addPlayLog + updatePlayRecord                                              |
+| クリアログ                                           | Clear entry: a play log plus status COMPLETED (rating optional)               | addPlayRecord with status COMPLETED; addClearsBatch for a list             |
 | プレイ予定 / プレイ中 / 一時停止 / クリア / 途中断念 | PLANNED / PLAYING / PAUSED / COMPLETED / DROPPED                              | status                                                                     |
 | プレイをやり直す / 周回                              | Start a new cycle                                                             | addPlayRecord with replay: true                                            |
 | プレイ履歴                                           | Past cycles (PREMIUM)                                                         | getGamePlayHistory                                                         |
 | クリア目標日                                         | Clear target date                                                             | clearTargetDate                                                            |
 | マイコレクション / コレクション                      | Collection goal (PREMIUM)                                                     | getCollections, getCollectionGames, addCollection                          |
-| ゲームタグ / タグ                                    | User tag (LIGHT+)                                                             | getTags, addTag, updateTagGames                                            |
-| ゲーム機                                             | Owned hardware (LIGHT+)                                                       | getConsoles, addConsole                                                    |
+| ゲームタグ / タグ                                    | User tag (LIGHT+) or official tag (read-only)                                 | getTags, browseTagGames, addTag, updateTagGames                            |
+| 公式タグ                                             | Tag maintained by RGG (e.g. titles on a classic-game service)                 | getTags source "official", browseTagGames officialTagId                    |
+| ゲーム機                                             | Owned hardware (FREE: 1)                                                      | getConsoles, addConsole                                                    |
 | メンテナンス記録                                     | Console maintenance log                                                       | getConsoleMaintenanceLogs, addConsoleMaintenanceLog                        |
 | プラットフォーム / 機種                              | Platform in the database                                                      | listPlatforms                                                              |
 | 発売元                                               | Publisher                                                                     | listCompanies                                                              |
@@ -36,12 +37,12 @@ Users talk in the app's Japanese labels or in collector slang. Map their words t
 
 | Japanese                        | Usual meaning                           | How to handle                                                                                 |
 | ------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- |
-| 積みゲー                        | Owned but not finished                  | Start from PLANNED (and PAUSED) play records. There is no "unplayed" flag                     |
+| 積みゲー                        | Owned but not started yet               | getLibrary backlog: true (no play record, or latest PLANNED with no past cycle)               |
 | 箱説 / 箱説付き / 完品          | Box and manual included / complete      | Library or wishlist attributes; check listAttributes for the user's exact labels              |
 | 裸 / ソフトのみ / カセットのみ  | Cartridge or disc only                  | Same as above                                                                                 |
 | 買った / 手に入れた             | Bought                                  | addToLibrary (moves it from the wishlist if present)                                          |
 | 遊んだ / やった                 | Played                                  | addPlayLog on the play record                                                                 |
-| クリアした / エンディングを見た | Cleared                                 | Clear entry (see above)                                                                       |
+| クリアした / エンディングを見た | Cleared                                 | Clear entry (see above): ask for the date, time and impressions                               |
 | 投げた / 積んだ / 諦めた        | Stopped playing                         | DROPPED, or PAUSED if they may resume. Ask if unclear                                         |
 | 2本目 / もう1本                 | Another copy of a game already owned    | Physical copies (PREMIUM). Not a second library row                                           |
 | 売った / 手放した               | Sold one copy / no longer owns the game | removePhysicalCopy for one copy; removeFromLibrary only if they no longer own the game at all |

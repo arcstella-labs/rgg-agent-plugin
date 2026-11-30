@@ -18,24 +18,34 @@ RGG is a data store. It identifies games, stores the user's records, and compute
 
 ## Data model
 
-| Concept                                | What it holds                                                                                                              | Notes                                                                                                     |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Library (マイライブラリ)               | One row per owned game: purchase date, price, place, rating, attributes, memo, reference links                             | Adding a wishlist game moves it here                                                                      |
-| Physical copies (所有ソフト, PREMIUM)  | Individual copies of one library game, each with its own condition, purchase info and edition (通常版 or a バージョン違い) | One copy is active; its values are mirrored to the library row                                            |
-| Wishlist (ウィッシュリスト)            | Wanted games: priority 1–5, planned date, price, place, memo                                                               | A game cannot be in the library and the wishlist at once                                                  |
-| Play record (プレイ記録)               | Per owned game: status, start/end dates, total minutes, clear target date, console, rating, strategy links, memo           | Only games in the library can have one. PREMIUM keeps past cycles (replays)                               |
-| Play log (プレイログ)                  | One play session: date, minutes, what was played                                                                           | The app's "clear log" (クリアログ) is a play log added together with the change to COMPLETED and a rating |
-| Collection (マイコレクション, PREMIUM) | A goal: collect (LIBRARY) or clear (PLAY) a set of games chosen individually, by tag, or by platform                       | Achievement is computed by RGG                                                                            |
-| Tag (ゲームタグ, LIGHT+)               | User-defined groups of games                                                                                               | Official tags exist in the app; they cannot be edited through the tools                                   |
-| Console (ゲーム機, LIGHT+)             | Hardware the user owns, with maintenance logs                                                                              | Not the same as a platform (a database entry such as "Super Famicom")                                     |
-| Custom data (カスタムデータ, PREMIUM)  | Platforms, publishers and games the user added because the database lacks them                                             | User entries, not RGG coverage and not ownership                                                          |
-| Attributes (属性)                      | Labels such as box/manual condition, per area (library, wishlist, play)                                                    | Built-in plus user-defined; read them with listAttributes                                                 |
+| Concept                                | What it holds                                                                                                              | Notes                                                                                        |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Library (マイライブラリ)               | One row per owned game: purchase date, price, place, rating, attributes, memo, reference links                             | Adding a wishlist game moves it here                                                         |
+| Physical copies (所有ソフト, PREMIUM)  | Individual copies of one library game, each with its own condition, purchase info and edition (通常版 or a バージョン違い) | One copy is active; its values are mirrored to the library row                               |
+| Wishlist (ウィッシュリスト)            | Wanted games: priority 1–5, planned date, price, place, memo                                                               | A game cannot be in the library and the wishlist at once                                     |
+| Play record (プレイ記録)               | Per owned game: status, start/end dates, total minutes, clear target date, console, rating, strategy links, memo           | Only games in the library can have one. PREMIUM keeps past cycles (replays)                  |
+| Play log (プレイログ)                  | One play session: date, minutes, what was played                                                                           | The app's "clear log" (クリアログ) is a play log added together with the change to COMPLETED |
+| Collection (マイコレクション, PREMIUM) | A goal: collect (LIBRARY) or clear (PLAY) a set of games chosen individually, by tag, or by platform                       | Achievement is computed by RGG                                                               |
+| Tag (ゲームタグ)                       | User-defined groups of games (LIGHT+), and official tags (all plans)                                                       | Official tags are read-only (getTags, browseTagGames `officialTagId`)                        |
+| Console (ゲーム機)                     | Hardware the user owns, with maintenance logs                                                                              | FREE can register one. Not the same as a platform (a database entry such as "Super Famicom") |
+| Custom data (カスタムデータ, PREMIUM)  | Platforms, publishers and games the user added because the database lacks them                                             | User entries, not RGG coverage and not ownership                                             |
+| Attributes (属性)                      | Labels such as box/manual condition, per area (library, wishlist, play)                                                    | Built-in plus user-defined; read them with listAttributes                                    |
 
-Play statuses and their app labels: PLANNED プレイ予定, PLAYING プレイ中, PAUSED 一時停止, COMPLETED クリア済, DROPPED 途中断念. PLANNED means "intends to play"; it does not mean "never played".
+Play statuses and their app labels: PLANNED プレイ予定, PLAYING プレイ中, PAUSED 一時停止, COMPLETED クリア済, DROPPED 途中断念. PLANNED means "picked to play next"; it does not mean "never played".
+
+The backlog (積みゲー) is owned games not started yet: no play record, or a latest record of PLANNED with no past cycle. getLibrary `backlog: true` lists it. PLANNED games are the part of the backlog the user has picked to play next.
 
 ## Plans
 
 There are three plans: FREE (通常プラン), LIGHT (ライトプラン) and PREMIUM (プレミアムプラン). Registration limits and available features differ. Call getAccount for the user's plan and limits instead of assuming numbers.
+
+| Feature through the tools                                                        | FREE          | LIGHT | PREMIUM |
+| -------------------------------------------------------------------------------- | ------------- | ----- | ------- |
+| Games, wishlist, library, play records and logs, analytics, clears               | ✓             | ✓     | ✓       |
+| Official tags (read)                                                             | ✓             | ✓     | ✓       |
+| Owned consoles and maintenance logs                                              | ✓ (1 console) | ✓     | ✓       |
+| The user's own tags                                                              | —             | ✓     | ✓       |
+| Collections, custom data, play history, physical copies, condition-only browsing | —             | —     | ✓       |
 
 When a tool is not available on the user's plan, say what it would do and that it needs a higher plan, once, without pressing. Point to https://docs.retrogather.com/getting-started/pricing/ if they ask.
 
@@ -43,7 +53,7 @@ A tool can also fail because the user did not grant that permission when connect
 
 ## What only the app can do
 
-Images (covers, play log screenshots), settings, news bookmarks, official tags, and bulk import other than the library are not available through the tools. When the user asks for these, explain briefly and link the matching docs page.
+Images (covers, play log screenshots), settings, news bookmarks, editing official tags, and bulk import other than the library and clears are not available through the tools. When the user asks for these, explain briefly and link the matching docs page.
 
 File export is not available through MCP. When the user wants a file, point them to the export in the app, or to `exportMyData` in the REST API with an API key: https://docs.retrogather.com/developers/rest-api/
 

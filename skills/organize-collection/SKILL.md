@@ -5,15 +5,16 @@ description: Organize a Retro Game Gather (RGG) collection with tags, collection
 
 # Organize the collection
 
-These features depend on the plan: tags and consoles need LIGHT or above; collections and custom data need PREMIUM. If a tool is missing, tell the user once which plan it needs and continue with what is available.
+These features depend on the plan (see the plan table in `references/service-guide.md`). If a tool is missing, tell the user once which plan it needs and continue with what is available.
 
 For RGG concepts see `references/service-guide.md`; for Japanese terms see `references/glossary-ja.md`.
 
 ## Tags
 
-- Create with addTag. A name is enough; the server picks an unused colour. Do not ask the user to choose a colour.
+- getTags lists the user's own tags (`source: "user"`) and official tags (`source: "official"`, such as titles on Nintendo Classics). Official tags are read-only; read their games with browseTagGames `officialTagId`.
+- Create with addTag (LIGHT+). A name is enough; the server picks an unused colour. Do not ask the user to choose a colour.
 - Add or remove games with updateTagGames `mode: "add"` or `"remove"`. Use `"replace"` only when the user wants the whole set redefined; it needs the tag's current revision.
-- Tags hold the user's own groups. Official tags are managed in the app.
+- Over the plan's tag limit (e.g. after a downgrade), only tags with `selectable: true` can get new games. On LIGHT and above the others can still lose games, be renamed or be deleted. On FREE the user's tags are read-only through the tools; they can be changed in the app.
 
 ## Collection goals (マイコレクション)
 
@@ -31,6 +32,7 @@ Help the user turn a goal into a collection:
 ## Consoles and maintenance
 
 - A console is the user's hardware (e.g. "初代スーファミ 1号機"), not a database platform. addConsole with a name the user will recognize; link platforms it plays with `platformPriorities`.
+- Only consoles with `selectable: true` can be chosen for new play records.
 - Repairs and upkeep: addConsoleMaintenanceLog. Past work uses `status: "DONE"` and `completedDate`; planned work uses `"SCHEDULED"` and `scheduledDate`.
 - Removing a console also removes its maintenance logs.
 

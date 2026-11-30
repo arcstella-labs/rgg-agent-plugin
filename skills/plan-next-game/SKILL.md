@@ -9,17 +9,22 @@ RGG stores the backlog; you make the suggestion. Base it on the user's data and 
 
 For RGG concepts see `references/service-guide.md`; for Japanese terms see `references/glossary-ja.md`.
 
-## Where the backlog is
+## Where the candidates are
 
-1. **Planned games first.** getPlayRecords `statuses: ["PLANNED"]`. Users add games they intend to play here; it is the app's backlog.
+The app separates two things:
+
+- **Backlog (積みゲー)**: owned games not started yet — no play record, or a latest record of PLANNED with no past cycle.
+- **Planned (プレイ予定)**: games from the backlog the user has picked to play next.
+
+1. **Planned games first.** getPlayRecords `statuses: ["PLANNED"]`. These are what the user already chose.
 2. **Paused games** (`"PAUSED"`) are candidates for "something to resume".
 3. **Overdue goals.** `clearTargetOverdue: "overdue"` finds unfinished games past their clear target date.
-4. **The wider library** only when the above is empty or the user asks. First ask for a condition (platform, genre, era), then getLibrary with that filter and `fields` including `latestPlay`. Do not page through the whole library as a first step.
+4. **The whole backlog** when the above is empty or the user asks ("積みゲーから選んで"). getLibrary `backlog: true`, narrowed by a condition (platform, genre, era) when the backlog is large. `totalCount` is the backlog size. `sortBy: "buyDate"` with `sortOrder: "asc"` puts the games waiting longest first.
 
 ## Reading the data correctly
 
-- PLANNED means "intends to play", not "never played". Check `hasHistory` and start dates.
-- A library game without a play record is "not recorded", not proof it was never played.
+- PLANNED means "picked to play next", not "never played". Check `hasHistory` and start dates.
+- A backlog game without a play record is "not started in the user's records", not proof it was never played.
 - Present results as candidates from the user's records (登録情報上の候補).
 - If fewer candidates match than the user asked for, show the ones that match. Do not add games they do not own.
 
@@ -37,4 +42,4 @@ For RGG concepts see `references/service-guide.md`; for Japanese terms see `refe
   - COMPLETED, or DROPPED and the user wants to start over: this is a replay. Use addPlayRecord with `replay: true`, never updatePlayRecord — changing a finished record to PLAYING erases its end date and rating. On FREE and LIGHT a replay replaces the previous record and its logs; say so first.
   - DROPPED and it is unclear whether the user wants to continue or start over: ask.
 - Set a goal: updatePlayRecord `clearTargetDate`.
-- Add a wanted game to the planned list: addPlayRecord (status defaults to PLANNED) for games already in the library.
+- Add a backlog game with no play record to the planned list: addPlayRecord (status defaults to PLANNED).

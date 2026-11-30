@@ -17,6 +17,7 @@ For RGG concepts see `references/service-guide.md`; for Japanese terms see `refe
 | Clears, drops, statuses, play time over time     | getPlayAnalytics with `sections` (`summary`, `monthlyResults`, `status`, `playTimeTrend`, `platform`, `genre`, `completionPace`) |
 | What happened in a month, day by day             | getCalendarEvents `month: "YYYY-MM"`                                                                                             |
 | What the user wrote about a game                 | getPlayLogs `playId` with `fields: ["memo"]`                                                                                     |
+| Backlog size (積みゲー)                          | getLibrary `backlog: true` with `fields: []`; read `totalCount`                                                                  |
 | Collection progress (PREMIUM)                    | getCollections, then getCollectionGames `summary`                                                                                |
 
 Request only the sections you need.
