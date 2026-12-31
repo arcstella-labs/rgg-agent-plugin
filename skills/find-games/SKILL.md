@@ -28,6 +28,7 @@ Always quote official titles exactly as RGG returns them.
 4. Write the introduction from what you read and cite the pages. Keep RGG's registered facts (release date, publisher, platform, model number, price) separate from what the sources say.
 5. Avoid ending spoilers unless the user asks.
 6. If you cannot open a source, say so. Do not present unread content as sourced.
+7. For recent news about the game (re-releases, events, videos), call searchNews with its `gameId`. Results include other platform versions with the same title. They are articles and videos from outside sites that RGG keeps for a short time, not RGG's own facts: cite them as such.
 
 ## Explore by conditions
 

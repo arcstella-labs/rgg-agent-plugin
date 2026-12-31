@@ -47,7 +47,7 @@ There are three plans: FREE (通常プラン), LIGHT (ライトプラン) and PR
 | The user's own tags                                                              | —             | ✓     | ✓       |
 | Collections, custom data, play history, physical copies, condition-only browsing | —             | —     | ✓       |
 
-When a tool is not available on the user's plan, say what it would do and that it needs a higher plan, once, without pressing. Point to https://docs.retrogather.com/getting-started/pricing/ if they ask.
+When a tool is not available on the user's plan, say what it would do and that it is not available on their current plan, once, without pressing.
 
 A tool can also fail because the user did not grant that permission when connecting (for example deletes, which are off by default, or custom data editing). Permissions cannot be changed in place: the user disconnects RGG and connects again, choosing the permission on RGG's consent screen. See https://docs.retrogather.com/guides/connect-ai/
 
@@ -59,22 +59,22 @@ File export is not available through MCP. When the user wants a file, point them
 
 ## Docs pages
 
-| Topic                                                          | URL                                                         |
-| -------------------------------------------------------------- | ----------------------------------------------------------- |
-| Searching games                                                | https://docs.retrogather.com/guides/search-games/           |
-| Adding to the wishlist                                         | https://docs.retrogather.com/guides/add-to-wishlist/        |
-| Adding to the library                                          | https://docs.retrogather.com/guides/add-to-library/         |
-| Recording play                                                 | https://docs.retrogather.com/guides/record-play/            |
-| Managing collections                                           | https://docs.retrogather.com/guides/manage-collection/      |
-| Managing consoles                                              | https://docs.retrogather.com/guides/manage-console/         |
-| Library (incl. physical copies)                                | https://docs.retrogather.com/features/library/              |
-| Wishlist                                                       | https://docs.retrogather.com/features/wishlist/             |
-| Play records                                                   | https://docs.retrogather.com/features/play/                 |
-| Tags                                                           | https://docs.retrogather.com/features/tags/                 |
-| Custom data                                                    | https://docs.retrogather.com/features/game-data-management/ |
-| Calendar                                                       | https://docs.retrogather.com/features/calendar/             |
-| Plans                                                          | https://docs.retrogather.com/getting-started/pricing/       |
-| FAQ                                                            | https://docs.retrogather.com/faq/                           |
-| Connecting AI tools (permissions, disconnecting)               | https://docs.retrogather.com/guides/connect-ai/             |
-| What to ask AI tools                                           | https://docs.retrogather.com/guides/ai-examples/            |
-| MCP / API settings (API keys, today's usage, plan differences) | https://docs.retrogather.com/features/mcp-api/              |
+| Topic                                            | URL                                                         |
+| ------------------------------------------------ | ----------------------------------------------------------- |
+| Searching games                                  | https://docs.retrogather.com/guides/search-games/           |
+| Adding to the wishlist                           | https://docs.retrogather.com/guides/add-to-wishlist/        |
+| Adding to the library                            | https://docs.retrogather.com/guides/add-to-library/         |
+| Recording play                                   | https://docs.retrogather.com/guides/record-play/            |
+| Managing collections                             | https://docs.retrogather.com/guides/manage-collection/      |
+| Managing consoles                                | https://docs.retrogather.com/guides/manage-console/         |
+| Library (incl. physical copies)                  | https://docs.retrogather.com/features/library/              |
+| Wishlist                                         | https://docs.retrogather.com/features/wishlist/             |
+| Play records                                     | https://docs.retrogather.com/features/play/                 |
+| Tags                                             | https://docs.retrogather.com/features/tags/                 |
+| Custom data                                      | https://docs.retrogather.com/features/game-data-management/ |
+| Calendar                                         | https://docs.retrogather.com/features/calendar/             |
+| My record (highlights, awards, achievements)     | https://docs.retrogather.com/features/my-record/            |
+| FAQ                                              | https://docs.retrogather.com/faq/                           |
+| Connecting AI tools (permissions, disconnecting) | https://docs.retrogather.com/guides/connect-ai/             |
+| What to ask AI tools                             | https://docs.retrogather.com/guides/ai-examples/            |
+| MCP / API settings (API keys, today's usage)     | https://docs.retrogather.com/features/mcp-api/              |

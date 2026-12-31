@@ -1,6 +1,6 @@
 ---
 name: review-activity
-description: Summarize the user's retro gaming activity from Retro Game Gather (RGG) — purchases, spending, play time, clears, and collection progress over a period. Use for monthly or yearly recaps, "how much did I spend", "what did I play", trends by platform or genre, and collection goals. Japanese triggers include 振り返り, 今月, 今年, まとめて, いくら使った, 購入金額, プレイ時間, クリアした本数, 傾向, 達成率.
+description: Summarize the user's retro gaming activity from Retro Game Gather (RGG) — purchases, spending, play time, clears, and collection progress over a period. Use for monthly or yearly recaps, "how much did I spend", "what did I play", trends by platform or genre, collection goals, achievements and awards, and "what did I change today". Japanese triggers include 振り返り, 今月, 今年, まとめて, いくら使った, 購入金額, プレイ時間, クリアした本数, 傾向, 達成率, 実績, マイアワード, ハイライト, 今日何した, さっき登録した.
 ---
 
 # Look back on activity
@@ -11,16 +11,21 @@ For RGG concepts see `references/service-guide.md`; for Japanese terms see `refe
 
 ## Pick the source
 
-| Question                                         | Tool                                                                                                                             |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Purchases, spending, counts by platform or genre | getLibraryAnalytics with `sections` (`summary`, `purchase`, `platform`, `genre`, `rating`) and `buyDateFrom` / `buyDateTo`       |
-| Clears, drops, statuses, play time over time     | getPlayAnalytics with `sections` (`summary`, `monthlyResults`, `status`, `playTimeTrend`, `platform`, `genre`, `completionPace`) |
-| What happened in a month, day by day             | getCalendarEvents `month: "YYYY-MM"`                                                                                             |
-| What the user wrote about a game                 | getPlayLogs `playId` with `fields: ["memo"]`                                                                                     |
-| Backlog size (積みゲー)                          | getLibrary `backlog: true` with `fields: []`; read `totalCount`                                                                  |
-| Collection progress (PREMIUM)                    | getCollections, then getCollectionGames `summary`                                                                                |
+| Question                                                  | Tool                                                                                                                             |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Purchases, spending, counts by platform or genre          | getLibraryAnalytics with `sections` (`summary`, `purchase`, `platform`, `genre`, `rating`) and `buyDateFrom` / `buyDateTo`       |
+| Clears, drops, statuses, play time over time              | getPlayAnalytics with `sections` (`summary`, `monthlyResults`, `status`, `playTimeTrend`, `platform`, `genre`, `completionPace`) |
+| What happened in a month, day by day                      | getCalendarEvents `month: "YYYY-MM"`                                                                                             |
+| Year in review: counts, top rankings, the user's awards   | getMyRecord `sections: ["highlight", "awards"]`, `period` a year or `"all"`                                                      |
+| Achievements unlocked and the ones close to unlocking     | getMyRecord `sections: ["achievements"]`                                                                                         |
+| What the user (or an earlier AI session) changed recently | getRecentActivity                                                                                                                |
+| What the user wrote about a game                          | getPlayLogs `playId` with `fields: ["memo"]`                                                                                     |
+| Backlog size (積みゲー)                                   | getLibrary `backlog: true` with `fields: []`; read `totalCount`                                                                  |
+| Collection progress (PREMIUM)                             | getCollections, then getCollectionGames `summary`                                                                                |
 
 Request only the sections you need.
+
+If getMyRecord or getRecentActivity is not in your tool list (an older connection), answer from the analytics tools and getCalendarEvents instead, and do not tell the user to reconnect unless they ask about those features.
 
 ## Read the numbers correctly
 
@@ -32,6 +37,8 @@ Request only the sections you need.
 - Report play time in the unit returned (minutes), converting to hours only for display.
 - State the period and filters you used ("2026年1月1日〜9月30日、全プラットフォーム").
 - Dates are Japan time.
+- getMyRecord returns the same numbers and names as the app's マイレコード. Achievement names are the app's; quote them as returned. Awards are the user's own picks and comments: report them, do not re-rank them.
+- getRecentActivity keeps only the last 300 changes, not reads. Use it to recall recent edits, not as a full history; for a full period use the lists and analytics.
 
 ## Writing the recap
 

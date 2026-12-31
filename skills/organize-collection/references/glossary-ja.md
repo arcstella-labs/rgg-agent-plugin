@@ -16,12 +16,14 @@ Users talk in the app's Japanese labels or in collector slang. Map their words t
 | プレイ予定 / プレイ中 / 一時停止 / クリア / 途中断念 | PLANNED / PLAYING / PAUSED / COMPLETED / DROPPED                              | status                                                                     |
 | プレイをやり直す / 周回                              | Start a new cycle                                                             | addPlayRecord with replay: true                                            |
 | プレイ履歴                                           | Past cycles (PREMIUM)                                                         | getGamePlayHistory                                                         |
-| クリア目標日                                         | Clear target date                                                             | clearTargetDate                                                            |
+| クリア予定日 / クリア目標日                          | Clear target date                                                             | clearTargetDate                                                            |
 | マイコレクション / コレクション                      | Collection goal (PREMIUM)                                                     | getCollections, getCollectionGames, addCollection                          |
 | ゲームタグ / タグ                                    | User tag (LIGHT+) or official tag (read-only)                                 | getTags, browseTagGames, addTag, updateTagGames                            |
 | 公式タグ                                             | Tag maintained by RGG (e.g. titles on a classic-game service)                 | getTags source "official", browseTagGames officialTagId                    |
 | ゲーム機                                             | Owned hardware (FREE: 1)                                                      | getConsoles, addConsole                                                    |
 | メンテナンス記録                                     | Console maintenance log                                                       | getConsoleMaintenanceLogs, addConsoleMaintenanceLog                        |
+| マイレコード / ハイライト / マイアワード / 実績      | Year in review, the user's awards, achievements                               | getMyRecord                                                                |
+| 最近のアクティビティ                                 | The user's recent changes (last 300)                                          | getRecentActivity                                                          |
 | プラットフォーム / 機種                              | Platform in the database                                                      | listPlatforms                                                              |
 | 発売元                                               | Publisher                                                                     | listCompanies                                                              |
 | カスタムデータ / 独自ゲーム                          | User-added platform, publisher or game (PREMIUM)                              | addCustomPlatform, addCustomCompany, addCustomGame                         |
